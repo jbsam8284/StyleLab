@@ -1,0 +1,56 @@
+### Class 4 reader: Electricity at home
+We use electricity every day. It gives us light at night. It runs the fan when it is hot. It works the mixie in the kitchen and the TV in the hall.
+
+Electricity comes to our home through wires. The wires come from a big pole on the road. Inside the house, the wires go into the walls. We cannot see them. They end at the switches and the plug points.
+
+When we press a switch, the bulb glows. When we press it again, the bulb goes off. The switch opens and closes a path. Electricity can flow only when the path is closed.
+
+Electricity is very useful. But it can also hurt us. We must never touch a switch with wet hands. We must not put anything into a plug point. If we see a broken wire, we should tell an elder at once.
+
+We must also save electricity. Turn off the light when you leave a room. Turn off the fan when no one is there. Then we pay less money, and there is more electricity for everyone.
+
+Ask your teacher to show you a switch board. Count the switches in your classroom. How many lights and fans do they control?
+
+### Class 8 textbook: Electric current and circuits
+An electric current is a flow of electric charge. In metal wires, the charge is carried by tiny particles called electrons. A current flows only when there is a complete path, called a circuit, from one end of a cell to the other.
+
+A simple circuit has a cell, a switch, a bulb and connecting wires. When the switch is closed, the circuit is complete and the bulb glows. When the switch is open, there is a gap in the path, so no current flows. We use symbols to draw circuits quickly. The longer line in the symbol of a cell stands for its positive terminal.
+
+Some materials allow current to pass through them easily. These are called conductors. Copper, aluminium and iron are good conductors. Materials such as rubber, plastic and dry wood do not allow current to pass. They are called insulators. This is why electric wires are made of copper and covered with plastic.
+
+The current in a circuit is measured in amperes with an instrument called an ammeter. The push that drives the current is called the potential difference, or voltage, and it is measured in volts. The cells in a torch give a few volts, while the supply in our homes is about 230 volts. That is why the mains supply can be dangerous.
+
+Activity: Make a circuit with a cell, a bulb and a switch. Place different objects, such as a coin, an eraser and a key, in the gap. Note which objects make the bulb glow. Sort them into conductors and insulators.
+
+### Class 11 textbook: Current electricity
+Electric current is defined as the rate of flow of charge through a cross-section of a conductor. If a net charge passes through the cross-section in a given time interval, the current is the ratio of the charge to that interval. The SI unit of current is the ampere, which corresponds to a flow of one coulomb per second.
+
+In a metallic conductor, the free electrons are in continuous random thermal motion, colliding repeatedly with the positive ions of the lattice. In the absence of an external field, the average velocity of these electrons is zero. Consequently, there is no net current. When a potential difference is applied across the conductor, an electric field is set up in it. The electrons then acquire a small average velocity opposite to the field, known as the drift velocity.
+
+The current is related to the drift velocity by the expression that involves the number density of free electrons, the electronic charge and the area of cross-section. The drift velocity is extremely small, typically a fraction of a millimetre per second. However, the electric field travels through the circuit almost instantly. This explains why a lamp glows as soon as the switch is closed.
+
+Ohm's law states that, at constant temperature, the current through a conductor is directly proportional to the potential difference across it. The constant of proportionality defines the resistance of the conductor. It depends on the length, the area of cross-section and the resistivity of the material. Materials that obey this linear relationship are described as ohmic. Devices such as diodes and transistors, by contrast, show non-ohmic behaviour.
+
+### Draft chapter for Class 6: Electricity and circuits
+Electricity constitutes an indispensable component of contemporary domestic existence. It is distributed to residential premises through an extensive network of transmission lines, transformers and distribution cables, ultimately terminating at the switches and sockets installed within individual households.
+
+A circuit may be defined as a continuous conducting pathway through which electric current is able to flow from one terminal of a source, such as an electrochemical cell, to the other terminal. Consequently, the interruption of this pathway at any point, whether by the operation of a switch or by the failure of a component, results in the immediate cessation of current.
+
+Substances which permit the passage of electric current with relative facility are designated as conductors, and the majority of metallic elements, including copper and aluminium, belong to this category. Substances which substantially impede the passage of current, for example rubber, plastic and dry wood, are designated as insulators. They are utilised to prevent accidental contact with energised conductors.
+
+It is of considerable importance that learners appreciate the hazards associated with the domestic electricity supply, which operates at a potential difference of approximately two hundred and thirty volts. Inappropriate interaction with switches, sockets or damaged cables, particularly in the presence of moisture, may result in serious injury.
+
+Learners are additionally encouraged to demonstrate responsible utilisation of electrical energy by deactivating appliances that are not in operation, thereby contributing to the conservation of resources and the reduction of household expenditure.
+
+### Revised chapter for Class 6: Electricity and circuits
+Electricity reaches our homes through a long chain of wires. It starts at a power station, travels along tall towers and poles, and ends at the switches and sockets in our rooms.
+
+A circuit is a closed path that electricity can flow around. A simple circuit has a cell, a bulb, a switch and some wires. When the switch is on, the path is complete and the bulb glows. When the switch is off, there is a gap in the path, so the bulb goes out.
+
+Some materials let electricity pass through them easily. We call them conductors. Most metals, such as copper and aluminium, are good conductors. Other materials, such as rubber, plastic and dry wood, do not let electricity pass. We call them insulators. Wires are made of copper and covered with plastic so that we can touch them safely.
+
+The electricity in our homes is strong enough to hurt us badly. Never touch a switch or a socket with wet hands. Never push anything into a socket. If you see a broken wire, keep away from it and tell an adult.
+
+We should also use electricity carefully. Switch off lights and fans when you leave a room. This saves energy, and your family pays a smaller bill.
+
+Try this: Make a circuit with a cell, a bulb and a switch. Put a coin, a pencil and a rubber band in the gap one by one. Which ones make the bulb glow?
