@@ -1,4 +1,4 @@
-/* StyleLab stylometry: function-word profiles, Burrows' Delta, cosine Delta, consistency checks, marker words, a style map (PCA),
+/* JB Style stylometry: function-word profiles, Burrows' Delta, cosine Delta, consistency checks, marker words, a style map (PCA),
    extra style habits and reading-level helpers. Uses SLText (text.js) for words, sentences and readability.
    No page code here, so it can be tested on its own with Node. */
 (function (root) {

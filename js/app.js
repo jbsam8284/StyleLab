@@ -1,4 +1,4 @@
-/* StyleLab app: screens, saving and reports. The text engine is text.js, the stylometry style.js, the examples templates.js. */
+/* JB Style app: screens, saving and reports. The text engine is text.js, the stylometry style.js, the examples templates.js. */
 (function () {
   'use strict';
 
@@ -419,7 +419,7 @@
     } else if (kg.length >= 2) {
       var counts = kg.map(function () { return 0; });
       res.forEach(function (r) { counts[r.best]++; });
-      if (res.length > 2) out.push('StyleLab places ' + kg.map(function (g, j) { return counts[j] ? n0(counts[j]) + ' of the ' + n0(res.length) + ' texts closest to ' + gname(g) : ''; }).filter(Boolean).join(' and ') + '.');
+      if (res.length > 2) out.push('JB Style places ' + kg.map(function (g, j) { return counts[j] ? n0(counts[j]) + ' of the ' + n0(res.length) + ' texts closest to ' + gname(g) : ''; }).filter(Boolean).join(' and ') + '.');
       var shown = res.length > 4 ? res.filter(function (r) { return r.strength === 'weak' || res.length > 12; }) : res;
       shown.slice(0, 6).forEach(function (r) {
         var b = kg[r.best], sc = kg[r.second];
@@ -434,7 +434,7 @@
         var firm = res.filter(function (r) { return r.strength !== 'weak'; }).length;
         out.push(n0(firm) + ' of the ' + n0(res.length) + ' answers are clear or likely' + (firm < res.length ? '; the uncertain ones are named above.' : '.'));
       }
-    } else out.push('With one known group StyleLab can only say how close each text is to it. Add a second group to compare.');
+    } else out.push('With one known group JB Style can only say how close each text is to it. Add a second group to compare.');
     if (att.test.total) {
       var acc = att.test.correct / att.test.total;
       out.push('Check on the known texts: each was taken out in turn and matched again; ' + n0(att.test.correct) + ' of ' + n0(att.test.total) + ' went back to the right group' + (acc >= 0.85 ? ', so the method works well on these writers.' : acc >= 0.7 ? ', so the method works fairly well here.' : '. Treat the results with care: more or longer texts would help.'));
@@ -528,13 +528,13 @@
   }
   function renderHome() {
     current.d = null;
-    document.title = 'StyleLab';
+    document.title = 'JB Style';
     var list = items.slice().sort(function (a, b) { return a.updated < b.updated ? 1 : -1; }), html = [];
-    html.push('<section class="hero"><h1>Every writer leaves fingerprints. StyleLab finds them.</h1>' +
+    html.push('<section class="hero"><h1>Every writer leaves fingerprints. JB Style finds them.</h1>' +
       '<p>Compare writing styles from the small words people use without thinking, their sentences and their punctuation. See whose writing a text is closest to, whether a new essay matches a student’s earlier work, how two translations differ, and whether a chapter suits the class it is written for.</p>' +
       '<div class="hero-actions"><button type="button" class="primary" data-act="new" data-t="custom">New style study</button>' +
       '<button type="button" class="secondary" data-act="import">Open a study file</button></div></section>');
-    html.push('<section class="install-banner" id="install-banner" hidden><div><strong>Install StyleLab</strong><p>Add it to your home screen. It works without internet.</p></div><button type="button" class="primary" id="install-main">Install app</button></section>');
+    html.push('<section class="install-banner" id="install-banner" hidden><div><strong>Install JB Style</strong><p>Add it to your home screen. It works without internet.</p></div><button type="button" class="primary" id="install-main">Install app</button></section>');
     if (list.length) {
       html.push('<h2 class="section-title">Your studies</h2><ul class="decision-list">');
       list.forEach(function (d) {
@@ -547,24 +547,24 @@
     D.TEMPLATES.forEach(function (t) {
       html.push('<li><button type="button" class="template" data-act="new" data-t="' + t.id + '"><span class="t-mark" aria-hidden="true">' + esc(t.mark) + '</span><strong>' + esc(t.title) + '</strong><span class="muted small">' + esc(t.blurb) + '</span></button></li>');
     });
-    html.push('</ul><p class="footnote">Your texts are kept on this device only. Nothing is sent anywhere. The Federalist Papers and the Iliad translations are in the public domain; the essays and textbook passages are invented samples. <a href="#/about">How StyleLab works</a></p>');
+    html.push('</ul><p class="footnote">Your texts are kept on this device only. Nothing is sent anywhere. The Federalist Papers and the Iliad translations are in the public domain; the essays and textbook passages are invented samples. <a href="#/about">How JB Style works</a></p>');
     main.innerHTML = html.join('');
     refreshInstall();
   }
   function renderAbout() {
     current.d = null;
-    document.title = 'How it works · StyleLab';
-    main.innerHTML = '<article class="prose"><p><a href="#/" class="back">← All studies</a></p><h1>How StyleLab works</h1>' +
+    document.title = 'How it works · JB Style';
+    main.innerHTML = '<article class="prose"><p><a href="#/" class="back">← All studies</a></p><h1>How JB Style works</h1>' +
       '<h2>The idea</h2><p>Writers choose their nouns and verbs on purpose, to suit the topic. The small words (the, of, upon, whilst, but, which, very) and habits such as sentence length and punctuation are used without thinking, and stay much the same from one text to the next. Stylometry compares these unconscious habits. It is the method used in the famous Federalist Papers study (Mosteller and Wallace 1964) and in modern authorship research.</p>' +
       '<h2>Words and sentences</h2><p>A word is a run of letters, with apostrophes and hyphens inside it kept. Capitals are ignored. A sentence ends at a full stop, question mark or exclamation mark followed by a space, or at a blank line; common abbreviations and initials do not end a sentence.</p>' +
       '<h2>Which words are compared</h2><p>By default, the commonest function words (a built-in list of about 200 articles, pronouns, prepositions, conjunctions, auxiliary verbs and similar words) in the known texts; you can choose 30 to 200 of them, or the commonest words of any kind. With “Add sentence and punctuation habits” on, nine more measures join them: words a sentence, letters a word, commas a sentence, and semicolons, colons, dashes, questions, exclamations and short forms per 1,000 words.</p>' +
-      '<h2>Burrows’ Delta</h2><p>Each word’s rate in each text is turned into a z-score: (rate − mean rate in the known texts) ÷ standard deviation. A group’s profile is the same for all its texts pooled together. Delta between a text and a group is the mean absolute difference of their z-scores (Burrows 2002); smaller means closer. Cosine Delta is 1 − the cosine of the angle between the two lists of z-scores (Smith and Aldridge 2011); it often does better when texts differ in length. StyleLab reports one and checks it against the other.</p>' +
-      '<h2>How sure the answer is</h2><p>Re-runs: the comparison is repeated 200 times, each time with a random 70% of the words, and StyleLab counts how often the same group comes out closest. Margin: how much further the second-closest group is. Own range: each of a group’s texts is measured against the rest of the group; a text within 1.2 times the largest of these distances is “within the range” of that writer. Check on known texts: each known text is taken out in turn and matched again, to show how well the method separates these particular writers. The answer is called clear, likely or uncertain from these checks and from the length of the text (under 500 words counts against it, under 1,500 a little).</p>' +
+      '<h2>Burrows’ Delta</h2><p>Each word’s rate in each text is turned into a z-score: (rate − mean rate in the known texts) ÷ standard deviation. A group’s profile is the same for all its texts pooled together. Delta between a text and a group is the mean absolute difference of their z-scores (Burrows 2002); smaller means closer. Cosine Delta is 1 − the cosine of the angle between the two lists of z-scores (Smith and Aldridge 2011); it often does better when texts differ in length. JB Style reports one and checks it against the other.</p>' +
+      '<h2>How sure the answer is</h2><p>Re-runs: the comparison is repeated 200 times, each time with a random 70% of the words, and JB Style counts how often the same group comes out closest. Margin: how much further the second-closest group is. Own range: each of a group’s texts is measured against the rest of the group; a text within 1.2 times the largest of these distances is “within the range” of that writer. Check on known texts: each known text is taken out in turn and matched again, to show how well the method separates these particular writers. The answer is called clear, likely or uncertain from these checks and from the length of the text (under 500 words counts against it, under 1,500 a little).</p>' +
       '<h2>Marker and telling words</h2><p>Telling words are the compared words whose group profiles differ most. Marker words are any words that one group uses at least three times as often as every other group, at least four times in all, and in at least half of its texts.</p>' +
       '<h2>Style map</h2><p>Principal component analysis of the z-scores of all the texts, found by power iteration. The two directions that spread the texts most are drawn across and up; the words that push texts each way are named.</p>' +
-      '<h2>Reading level</h2><p>Flesch reading ease = 206.835 − 1.015 × (words ÷ sentences) − 84.6 × (syllables ÷ words); Flesch–Kincaid grade = 0.39 × (words ÷ sentences) + 11.8 × (syllables ÷ words) − 15.59; Gunning fog = 0.4 × (words ÷ sentences + 100 × words of three or more syllables ÷ words); SMOG = 1.043 × √(words of three or more syllables × 30 ÷ sentences) + 3.1291; Coleman–Liau = 0.0588 × letters per 100 words − 0.296 × sentences per 100 words − 15.8; automated readability index = 4.71 × letters per word + 0.5 × words per sentence − 21.43. StyleLab’s grade is the mean of the last five, and a US school grade is taken as roughly the same Indian class. Syllables are counted by a rule of thumb. The formulas were made for modern prose, so treat them as a guide for verse and old texts.</p>' +
-      '<h2>Example texts</h2><p>The Federalist Papers are from Project Gutenberg (eBook 18, by way of the GITenberg copy); the authors given for the known papers are those in that edition. The Iliad translations of Samuel Butler (eBook 2199) and Alexander Pope (eBook 6130) are from the same source, with Pope’s summaries, picture captions and note numbers removed. All are in the public domain. The essays and the textbook passages were written for StyleLab; the students in them are not real.</p>' +
-      '<p class="muted">StyleLab measures habits; it cannot read minds. “Closest in style” is evidence to weigh with everything else you know, never proof.</p></article>';
+      '<h2>Reading level</h2><p>Flesch reading ease = 206.835 − 1.015 × (words ÷ sentences) − 84.6 × (syllables ÷ words); Flesch–Kincaid grade = 0.39 × (words ÷ sentences) + 11.8 × (syllables ÷ words) − 15.59; Gunning fog = 0.4 × (words ÷ sentences + 100 × words of three or more syllables ÷ words); SMOG = 1.043 × √(words of three or more syllables × 30 ÷ sentences) + 3.1291; Coleman–Liau = 0.0588 × letters per 100 words − 0.296 × sentences per 100 words − 15.8; automated readability index = 4.71 × letters per word + 0.5 × words per sentence − 21.43. JB Style’s grade is the mean of the last five, and a US school grade is taken as roughly the same Indian class. Syllables are counted by a rule of thumb. The formulas were made for modern prose, so treat them as a guide for verse and old texts.</p>' +
+      '<h2>Example texts</h2><p>The Federalist Papers are from Project Gutenberg (eBook 18, by way of the GITenberg copy); the authors given for the known papers are those in that edition. The Iliad translations of Samuel Butler (eBook 2199) and Alexander Pope (eBook 6130) are from the same source, with Pope’s summaries, picture captions and note numbers removed. All are in the public domain. The essays and the textbook passages were written for JB Style; the students in them are not real.</p>' +
+      '<p class="muted">JB Style measures habits; it cannot read minds. “Closest in style” is evidence to weigh with everything else you know, never proof.</p></article>';
   }
   function itemHeader(d, step) {
     var tabs = STEPS.map(function (s, i) {
@@ -585,7 +585,7 @@
   }
   function renderItem(d, step) {
     current.d = d; current.step = step;
-    document.title = d.title + ' · StyleLab';
+    document.title = d.title + ' · JB Style';
     main.innerHTML = itemHeader(d, step) + '<div id="step" class="step"></div>' + stepNav(d, step);
     renderStep();
     var act = main.querySelector('.tab.active');
@@ -635,7 +635,7 @@
     else {
       words.push(plural(kg.length, 'known group', 'known groups') + ' with ' + plural(kg.reduce(function (s, g) { return s + textItems(d, g).length; }, 0), 'text', 'texts') + '; ' + plural(qItems(d).length, 'text', 'texts') + ' to check; ' + plural(total, 'word', 'words') + ' in all.');
       var thin = kg.filter(function (g) { return textItems(d, g).length < 2; });
-      if (thin.length) words.push('Give each known group at least two texts (three or more is better), so StyleLab can see how much a writer varies.');
+      if (thin.length) words.push('Give each known group at least two texts (three or more is better), so JB Style can see how much a writer varies.');
       var shortQ = qItems(d).filter(function (x) { return x.a.words.length < 1000; });
       if (shortQ.length) words.push(plural(shortQ.length, 'text', 'texts') + ' to check ' + (shortQ.length === 1 ? 'is' : 'are') + ' under 1,000 words. Results for short texts are only a rough guide.');
     }
@@ -712,7 +712,7 @@
   // Report
   function reportBody(d) {
     var parts = [];
-    parts.push('<header class="r-head"><p class="r-brand">StyleLab report</p><h1>' + esc(d.title) + '</h1><p class="muted">' + esc(dateText(new Date().toISOString())) + ' · ' + esc(headline(d)) + '</p></header>');
+    parts.push('<header class="r-head"><p class="r-brand">JB Style report</p><h1>' + esc(d.title) + '</h1><p class="muted">' + esc(dateText(new Date().toISOString())) + ' · ' + esc(headline(d)) + '</p></header>');
     if (d.guide) parts.push('<p>' + esc(d.guide) + '</p>');
     var groups = d.groups.concat([d.Q]).filter(function (g) { return g.texts.length; });
     parts.push('<section><h2>Texts</h2><div class="table-wrap"><table class="mini"><thead><tr><th>Group</th><th class="num">Texts</th><th class="num">Words</th><th>Texts</th></tr></thead><tbody>' +
@@ -729,14 +729,14 @@
     if (h.kg.length >= 2) parts.push('<section><h2>Word habits</h2>' + plainBox(habitWords(d, h)) + habitBlocks(d, h, true) + '</section>');
     var m = mapData(d);
     if (m) parts.push('<section><h2>Style map</h2>' + plainBox(mapWords(d, m)) + mapChart(d, m) + '</section>');
-    parts.push('<footer class="r-foot"><p>Made with StyleLab. Style distances by Burrows’ Delta (Burrows 2002) and cosine Delta (Smith and Aldridge 2011) over function-word rates and, where chosen, sentence and punctuation habits; firmness from 200 re-runs on random 70% subsets of the words, the margin to the next group, each group’s own range and a leave-one-out check on the known texts. Reading level by the Flesch, Flesch–Kincaid, Gunning fog, SMOG, Coleman–Liau and automated readability formulas. ' +
+    parts.push('<footer class="r-foot"><p>Made with JB Style. Style distances by Burrows’ Delta (Burrows 2002) and cosine Delta (Smith and Aldridge 2011) over function-word rates and, where chosen, sentence and punctuation habits; firmness from 200 re-runs on random 70% subsets of the words, the margin to the next group, each group’s own range and a leave-one-out check on the known texts. Reading level by the Flesch, Flesch–Kincaid, Gunning fog, SMOG, Coleman–Liau and automated readability formulas. ' +
       (d.example ? 'The example texts are public-domain works from Project Gutenberg (the Federalist Papers; the Iliad translated by Samuel Butler and by Alexander Pope) or invented samples (the essays and textbook passages). ' : '') + '“Closest in style” is evidence to weigh, never proof of who wrote a text.</p></footer>');
     return '<article class="report">' + parts.join('') + '</article>';
   }
   STEP_FN.report = function (d) {
     return '<div class="btn-row report-actions"><button type="button" class="primary" data-act="report-download">Download report</button><button type="button" class="secondary" data-act="print">Print or save as PDF</button>' +
       '<button type="button" class="secondary" data-act="csv">Download tables (CSV)</button><button type="button" class="secondary" data-act="export">Save study as a file</button></div>' +
-      '<p class="small muted">The report is a web page you can open on any device, email or print. It uses the settings you chose on each tab. The CSV opens in Excel or Google Sheets. The study file, with all the texts, opens again in StyleLab.</p>' + reportBody(d);
+      '<p class="small muted">The report is a web page you can open on any device, email or print. It uses the settings you chose on each tab. The CSV opens in Excel or Google Sheets. The study file, with all the texts, opens again in JB Style.</p>' + reportBody(d);
   };
   var reportCss = null;
   function getReportCss() {
@@ -746,7 +746,7 @@
 
   // CSV
   function csvAll(d) {
-    var rows = [['StyleLab', d.title], []];
+    var rows = [['JB Style', d.title], []];
     if (!hasAny(d)) return rows;
     var A = attData(d);
     if (A.groups.length && A.results.length) {
@@ -791,10 +791,10 @@
       if (!tx) return;
       var room = MAX_CHARS - totalChars(d) + tx.text.length;
       tx.text = t.value.slice(0, Math.max(0, room)); tx.v = (tx.v || 0) + 1;
-      if (t.value.length > room) toast('That is more text than StyleLab can keep in one study. The end was cut.');
+      if (t.value.length > room) toast('That is more text than JB Style can keep in one study. The end was cut.');
       touch(d); renderStep(); return;
     } else val = t.value;
-    if (path === 'title') { d.title = String(val).slice(0, 120) || 'Style study'; document.title = d.title + ' · StyleLab'; touch(d); return; }
+    if (path === 'title') { d.title = String(val).slice(0, 120) || 'Style study'; document.title = d.title + ' · JB Style'; touch(d); return; }
     setPath(d, path, val);
     if (path === 'opt.numbers') cache = {};
     touch(d);
@@ -828,7 +828,7 @@
       btn.disabled = true;
       if (t.id !== 'custom') toast('Loading the texts…');
       fromTemplate(t).then(function (nd) { items.push(nd); save(); document.getElementById('toast').hidden = true; go('#/s/' + nd.id + '/texts'); })
-        .catch(function () { btn.disabled = false; toast('The example texts could not be loaded. Open StyleLab once with internet so it can keep them.'); });
+        .catch(function () { btn.disabled = false; toast('The example texts could not be loaded. Open JB Style once with internet so it can keep them.'); });
     } else if (act === 'import') document.getElementById('import-file').click();
     else if (act === 'delete') {
       var id = btn.getAttribute('data-id'), it = find(id);
@@ -863,7 +863,7 @@
     } else if (act === 'print') window.print();
     else if (act === 'report-download' && d) {
       getReportCss().then(function (css) {
-        var html = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + esc(d.title) + ' · StyleLab report</title><style>' + css + '</style></head><body>' + reportBody(d) + '</body></html>';
+        var html = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + esc(d.title) + ' · JB Style report</title><style>' + css + '</style></head><body>' + reportBody(d) + '</body></html>';
         download(slug(d.title) + '-report.html', html, 'text/html');
       }).catch(function () { toast('The report could not be made. Try again.'); });
     }
@@ -901,7 +901,7 @@
     var file = e.target.files && e.target.files[0];
     e.target.value = '';
     if (!file) return;
-    if (file.size > 8e6) { toast('That file is too large to be a StyleLab study.'); return; }
+    if (file.size > 8e6) { toast('That file is too large to be a JB Style study.'); return; }
     var reader = new FileReader();
     reader.onload = function () {
       try {
@@ -911,7 +911,7 @@
         if (!d) throw new Error('bad');
         if (find(d.id)) d.id = uid();
         items.push(d); save(); toast('Opened “' + d.title + '”.'); go('#/s/' + d.id + '/texts');
-      } catch (err) { toast('That file is not a StyleLab study.'); }
+      } catch (err) { toast('That file is not a JB Style study.'); }
     };
     reader.readAsText(file);
   });

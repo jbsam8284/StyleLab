@@ -1,4 +1,4 @@
-/* StyleLab text engine (shared with CorpusLab): words, sentences, syllables, readability and word counts.
+/* JB Style text engine (shared with JB Corpus): words, sentences, syllables, readability and word counts.
    No page code here, so it can be tested on its own with Node. */
 (function (root) {
   'use strict';

@@ -1,6 +1,6 @@
 {
-  "name": "StyleLab",
-  "short_name": "StyleLab",
+  "name": "JB Style",
+  "short_name": "JB Style",
   "description": "Compare writing styles: closest-in-style authorship, assignment checks, translation style and reading level, in your browser.",
   "id": "./",
   "start_url": "./",

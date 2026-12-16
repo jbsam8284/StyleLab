@@ -1,5 +1,5 @@
-/* StyleLab ready-made examples. The Federalist Papers and the two Iliad translations are public-domain texts;
-   the student essays and the textbook passages are invented samples written for StyleLab. */
+/* JB Style ready-made examples. The Federalist Papers and the two Iliad translations are public-domain texts;
+   the student essays and the textbook passages are invented samples written for JB Style. */
 (function (root) {
   'use strict';
 
@@ -7,7 +7,7 @@
     {
       id: 'federalist', mark: '§', title: 'The Federalist Papers: Hamilton or Madison?',
       blurb: 'The classic authorship puzzle. Twelve papers were claimed by both men. Whose habits do they share?',
-      guide: 'In 1787–88 Alexander Hamilton, James Madison and John Jay wrote 85 essays under the one name “Publius”. Both Hamilton and Madison later claimed twelve of them (Nos. 49–58, 62 and 63). Here are ten papers known to be Hamilton’s, ten known to be Madison’s, and the twelve disputed ones, from Project Gutenberg. In 1964 Mosteller and Wallace, counting small words such as “upon” and “whilst”, gave all twelve to Madison; most historians agree. See whether StyleLab reaches the same answer, and which papers it is least sure about.',
+      guide: 'In 1787–88 Alexander Hamilton, James Madison and John Jay wrote 85 essays under the one name “Publius”. Both Hamilton and Madison later claimed twelve of them (Nos. 49–58, 62 and 63). Here are ten papers known to be Hamilton’s, ten known to be Madison’s, and the twelve disputed ones, from Project Gutenberg. In 1964 Mosteller and Wallace, counting small words such as “upon” and “whilst”, gave all twelve to Madison; most historians agree. See whether JB Style reaches the same answer, and which papers it is least sure about.',
       groups: [
         { name: 'Hamilton (known)', files: [{ file: 'texts/federalist-hamilton.txt', split: 'heading' }] },
         { name: 'Madison (known)', files: [{ file: 'texts/federalist-madison.txt', split: 'heading' }] }],
@@ -30,7 +30,7 @@
     {
       id: 'translations', mark: '⇌', title: 'Two translations of Homer’s Iliad',
       blurb: 'Samuel Butler’s prose (1898) against Alexander Pope’s verse (1715–20): style, difficulty, and which one an unnamed passage is from.',
-      guide: 'Books I, III and VI of the Iliad in two public-domain English translations from Project Gutenberg: Samuel Butler’s plain prose and Alexander Pope’s rhyming couplets. Style and Readability show how differently the two read; Authorship tests whether StyleLab can tell which translation two unnamed passages come from. (Each is Book VII from one of them: A is Pope, B is Butler.) Reading-level formulas were made for prose, so for Pope’s verse treat them as a rough guide.',
+      guide: 'Books I, III and VI of the Iliad in two public-domain English translations from Project Gutenberg: Samuel Butler’s plain prose and Alexander Pope’s rhyming couplets. Style and Readability show how differently the two read; Authorship tests whether JB Style can tell which translation two unnamed passages come from. (Each is Book VII from one of them: A is Pope, B is Butler.) Reading-level formulas were made for prose, so for Pope’s verse treat them as a rough guide.',
       groups: [
         { name: 'Butler (prose, 1898)', files: [{ file: 'texts/iliad-butler.txt', split: 'heading' }] },
         { name: 'Pope (verse, 1715–20)', files: [{ file: 'texts/iliad-pope.txt', split: 'heading' }] }],

@@ -1,8 +1,8 @@
-# StyleLab
+# JB Style
 
-Every writer leaves fingerprints. StyleLab compares writing styles through the habits people do not choose on purpose: the small words (the, of, upon, whilst, but, which), sentence length and punctuation. It shows which known writer a text is closest to in style and how sure that is, whether a newly submitted essay matches a student's earlier work, how two translations of the same book differ, and whether a chapter suits the class it is written for. Every result comes with a plain-language conclusion and charts, on screen and in the report. It runs entirely in the browser: no server, no database, no sign-in. Texts are kept on the device (browser storage) and can be saved to and opened from a file.
+Every writer leaves fingerprints. JB Style compares writing styles through the habits people do not choose on purpose: the small words (the, of, upon, whilst, but, which), sentence length and punctuation. It shows which known writer a text is closest to in style and how sure that is, whether a newly submitted essay matches a student's earlier work, how two translations of the same book differ, and whether a chapter suits the class it is written for. Every result comes with a plain-language conclusion and charts, on screen and in the report. It runs entirely in the browser: no server, no database, no sign-in. Texts are kept on the device (browser storage) and can be saved to and opened from a file.
 
-"Closest in style" is evidence to weigh, never proof of who wrote a text. StyleLab says how firm each answer is and why.
+"Closest in style" is evidence to weigh, never proof of who wrote a text. JB Style says how firm each answer is and why.
 
 ## What it does
 
@@ -19,7 +19,7 @@ Every writer leaves fingerprints. StyleLab compares writing styles through the h
 ## Files
 
 - `index.html` the page
-- `js/text.js` words, sentences, syllables and readability (shared with CorpusLab)
+- `js/text.js` words, sentences, syllables and readability (shared with JB Corpus)
 - `js/style.js` the stylometry: function-word list, feature choice, Burrows' and cosine Delta, re-runs, own ranges, leave-one-out check, marker and telling words, principal components, habits, plainer-word list (no page code; can be tested on its own with Node)
 - `js/charts.js` the charts (plain SVG, no chart library)
 - `js/templates.js` the ready-made examples and default settings
@@ -32,7 +32,7 @@ Every writer leaves fingerprints. StyleLab compares writing styles through the h
 
 - The Federalist Papers: ten papers by Alexander Hamilton (Nos. 1, 6, 9, 11, 15, 23, 30, 70, 78, 84), ten by James Madison (Nos. 10, 14, 37, 39, 41, 42, 43, 44, 45, 47) and the twelve disputed papers (Nos. 49–58, 62, 63). Public domain. Text from Project Gutenberg (eBook 18) by way of the GITenberg copy; only the body of each paper is kept (from "To the People of the State of New York" to the signature), with note numbers removed and wrapped lines joined.
 - The Iliad: Books I, III, VI and VII in Samuel Butler's prose translation (1898; Project Gutenberg eBook 2199) and Alexander Pope's verse translation (1715–20; eBook 6130), by way of the GITenberg copies. Public domain. Pope's summaries, picture captions and note numbers are removed. Book VII of each is used as an unnamed passage. (A Bhagavad Gita pair was planned, but its texts could not be downloaded for this build, so the Iliad was used instead.)
-- Student essays and textbook passages: written for StyleLab as invented samples. The students and books in them are not real.
+- Student essays and textbook passages: written for JB Style as invented samples. The students and books in them are not real.
 
 ## Methods
 
@@ -46,4 +46,4 @@ Every writer leaves fingerprints. StyleLab compares writing styles through the h
 - Readability: Flesch (1948), Kincaid and others (1975), Gunning (1952), McLaughlin (1969), Coleman and Liau (1975), Senter and Smith (1967). The grade shown is the mean of the five grade formulas; a US school grade is taken as roughly the same Indian class.
 - Background: Mosteller and Wallace (1964), Inference and Disputed Authorship: The Federalist.
 
-StyleLab measures habits; it cannot read minds. Topic, genre, editing and time all change how a person writes, so read "closest in style" as one piece of evidence among others.
+JB Style measures habits; it cannot read minds. Topic, genre, editing and time all change how a person writes, so read "closest in style" as one piece of evidence among others.

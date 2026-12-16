@@ -1,4 +1,4 @@
-/* StyleLab report: always light, like paper. Used for the in-app preview and inside the downloaded report. */
+/* JB Style report: always light, like paper. Used for the in-app preview and inside the downloaded report. */
 .report {
   --border: #e5dcd2; --text: #1c1a17; --text-2: #62584f; --soft: #f1ebe4; --brand: #6f4524; --brand-soft: #f4ebe2;
   --ok: #0a7a2f; --warn: #a35200; --bad: #b3261e; --surface: #fff; --surface-2: #f1ebe4;
@@ -80,7 +80,7 @@
   .report .tile, .report .plain-words, .report .chart-box { break-inside: avoid; }
 }
 
-/* StyleLab parts in the report */
+/* JB Style parts in the report */
 .report .div-chart { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 22px; }
 .report .div-title { font-weight: 700; font-size: .88rem; margin: 6px 0 4px; }
 .report .kwic { font-size: .84rem; }
@@ -95,7 +95,7 @@
 @media (max-width: 640px) { .report .div-chart { grid-template-columns: 1fr; } }
 table thead th small { display: block; font-weight: 400; }
 
-/* StyleLab charts and verdicts in the report */
+/* JB Style charts and verdicts in the report */
 .report .bar { position: relative; }
 .report .refmark { position: absolute; top: -3px; bottom: -3px; width: 0; border-left: 2px dashed var(--text); opacity: .75; }
 .report .refkey { display: inline-block; width: 18px; border-top: 2px dashed var(--text); margin-right: 6px; vertical-align: middle; }
